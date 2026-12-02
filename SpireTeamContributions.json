@@ -1,0 +1,12 @@
+{
+  "id": "SpireTeamContributions",
+  "name": "团队贡献 · Spire Team Contributions",
+  "author": "Spire Team Contributions",
+  "description": "按伤害、队友挡伤、回血、回能和抽牌计算联机贡献，并列出每个敌方状态的实际收益。",
+  "version": "v0.2.2",
+  "min_game_version": "0.114.0",
+  "has_pck": false,
+  "has_dll": true,
+  "dependencies": [],
+  "affects_gameplay": false
+}

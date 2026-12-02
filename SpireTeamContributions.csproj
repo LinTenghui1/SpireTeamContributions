@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>SpireTeamContributions</AssemblyName>
+    <Sts2Path Condition="'$(Sts2Path)' == '' and '$(OS)' == 'Windows_NT'">$(MSBuildProgramFiles32)\Steam\steamapps\common\Slay the Spire 2</Sts2Path>
+    <Sts2Data Condition="'$(Sts2Data)' == ''">$(Sts2Path)\data_sts2_windows_x86_64</Sts2Data>
+  </PropertyGroup>
+  <Target Name="CheckGameReference" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(Sts2Data)/sts2.dll')">
+    <Error Text="Cannot find sts2.dll. Pass -p:Sts2Path or -p:Sts2Data for your Steam installation." />
+  </Target>
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+    <Reference Include="sts2" HintPath="$(Sts2Data)/sts2.dll" Private="false" />
+    <Reference Include="GodotSharp" HintPath="$(Sts2Data)/GodotSharp.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(Sts2Data)/0Harmony.dll" Private="false" />
+    <None Update="SpireTeamContributions.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
